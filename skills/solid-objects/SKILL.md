@@ -66,8 +66,10 @@ items. Do not leave out either item, also in a short answer:
 1. Every authorization callback denies every call by default. Name the policy
    that the user must write.
 2. The process that runs the background work, by name:
-   - Rails: `bundle exec solid_objects start`. Writes that
-     `SolidObjects::Transmission.receive` accepts apply only while it runs.
+   - Rails: `bundle exec solid_objects start` runs reminders, `async` calls,
+     effects, broadcasts, and envelopes that `SolidObjects::Transmission.receive`
+     queued. Pending work stays in SQL while it is down. A direct call runs in
+     the caller and needs no worker.
    - Node.js: a process that calls `runtime.run(signal)`.
    - Browser: the module worker calls `runtime.run(signal)`.
 

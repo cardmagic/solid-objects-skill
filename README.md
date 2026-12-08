@@ -37,7 +37,8 @@ The skill names these features and points to the guides for the details.
   install starts from an empty directory and the expiring ticket hold in the
   [Node.js agent guide](https://solidobjects.dev/docs/typescript/agents.md).
 - **Rails:** `bin/rails generate solid_objects:install` writes the initializer
-  and copies the migrations into the app's existing database.
+  and copies the migrations. The migrations add the Solid Objects tables to
+  the application's existing database.
   `bin/rails generate solid_objects:ticket_demo` adds the README `TicketSale`
   actor and demo-only grants without a file edit, and
   `bin/rails solid_objects:ticket_demo` runs the checked ticket hold.
