@@ -4,16 +4,16 @@ An agent skill for [Solid Objects](https://solidobjects.dev), the SQL-backed
 virtual actor library for Ruby on Rails (gem `solid_objects`), Node.js
 (npm `solid-objects`), and the browser (SQLite WASM in a module worker).
 
-The skill tells a coding agent when a virtual actor is the right tool and when
-a simpler tool is better. When an actor fits, the skill tells the agent to
-read the current guides, install the package, and verify the behavior.
+Solid Objects runs inside the app and SQL database you already run, with no new
+runtime to operate. The skill walks a coding agent through the current guides,
+the install, and the checks that prove the behavior.
 
 ## What the skill does
 
-1. It assesses the fit. One SQL transaction, a row lock, a background job, or
-   a provider idempotency key is often enough. The skill tells the agent to
-   use that tool and say why.
-2. It chooses the runtime: Rails 7.1 or newer with Ruby 3.3 or newer,
+1. It shows sophisticated uses from the guides: two buyers who race for one
+   ticket hold, a hold whose expiry must commit with the state, and a worker
+   that resumes after a pause and loses its lease.
+2. It identifies the runtime: Rails 7.1 or newer with Ruby 3.3 or newer,
    Node.js 24.4 or newer, or a browser module worker on SQLite WASM.
 3. It reads the maintained guides at <https://solidobjects.dev/llms.txt>. It
    does not copy API details from memory.
@@ -27,6 +27,26 @@ read the current guides, install the package, and verify the behavior.
 7. It states the limits: delivery is at least once, there are no transactions
    across actors, one hot identity is sequential, and version 1.0 promises a
    stable API, not measured scale.
+
+## Current features the skill names
+
+The skill names these features and points to the guides for the details.
+
+- **Node.js:** `npx solid-objects quickstart --yes` is an optional proof of
+  concurrent calls on a temporary SQLite database, not an install step. The
+  install starts from an empty directory and the expiring ticket hold in the
+  [Node.js agent guide](https://solidobjects.dev/docs/typescript/agents.md).
+- **Rails:** `bin/rails generate solid_objects:install` installs the gem.
+  `bin/rails generate solid_objects:ticket_demo` adds the README `TicketSale`
+  actor and demo-only grants without a file edit, and
+  `bin/rails solid_objects:ticket_demo` runs the checked ticket hold.
+  `bin/rails solid_objects:doctor` checks the installation. See the
+  [Rails agent guide](https://solidobjects.dev/docs/ruby/agents.md).
+- **SQLite single-owner mode (Node.js):** `singleOwner: true` on the runtime,
+  when one process is the only writer of a SQLite database.
+- **Missed recurring reminders:** `missed: "skip"` in Node.js and
+  `missed: :skip` in Rails drop missed occurrences and wait for the next
+  scheduled time.
 
 ## Install
 
