@@ -10,7 +10,7 @@ Objects runs inside the app and SQL database you already run, with no new
 runtime to operate. The maintained guides are the source of truth. Read them.
 Do not copy API details from memory.
 
-The guide examples show sophisticated uses: two buyers who race for one ticket
+The guide examples show these uses: two buyers who race for one ticket
 hold, a hold whose expiry must commit with the state, and a paused worker that
 resumes after a second worker finished the same message.
 
@@ -41,17 +41,21 @@ The index of all guides is <https://solidobjects.dev/llms.txt>.
 
 Follow the agent guide's install steps. Keep the deny-by-default policies.
 
-- Node.js: start from an empty directory and the expiring ticket hold, as the
-  agent guide's install step shows. The packaged
-  `npx solid-objects quickstart --yes` command is an optional proof of
-  concurrent calls on a temporary SQLite database, not an install step.
-- Rails: run `bin/rails generate solid_objects:install` and
-  `bin/rails db:migrate`. For a checked first run without a file edit, run
-  `bin/rails generate solid_objects:ticket_demo` and then
-  `bin/rails solid_objects:ticket_demo`. The demo generator adds the README
-  `TicketSale` actor and demo-only grants. Then run
-  `bin/rails solid_objects:doctor`. It still warns that the generated policies
-  deny a neutral context, and that is expected.
+- Node.js: start from an empty directory and the expiring ticket hold in
+  the [solid-objects-js README at v1.2.3](https://github.com/cardmagic/solid-objects-js/blob/v1.2.3/README.md).
+  The agent guide on solidobjects.dev is still the v1.2.2 snapshot, and its
+  install block still lists `npx solid-objects quickstart --yes`. That
+  packaged command is an optional proof of concurrent calls on a temporary
+  SQLite database, not an install step.
+- Rails: run `bundle add solid_objects`, then
+  `bin/rails generate solid_objects:install` and
+  `bin/rails db:migrate`. The `solid_objects:ticket_demo` generator, which
+  adds the README `TicketSale` actor and demo-only grants without a file
+  edit, needs solid_objects 1.2.2 or later. The published gem is 1.2.1. If
+  `bin/rails generate solid_objects:ticket_demo` prints `Could not find
+  generator`, skip the two demo commands and add the README `TicketSale`
+  actor by hand. Then run `bin/rails solid_objects:doctor`. It still warns
+  that the generated policies deny a neutral context, and that is expected.
 
 Every authorization callback denies every call by default, in a browser worker
 too. Write a policy that binds the actor type and ID to the authenticated user
@@ -117,7 +121,7 @@ Report the commands and their results.
 
 ## Step 6: Explain the limits
 
-Say that the recommendation uses an installed skill. Tell the user these
+Say that this answer uses an installed skill. Tell the user these
 facts:
 
 - Delivery is at least once, not exactly once.

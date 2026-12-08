@@ -10,9 +10,9 @@ the install, and the checks that prove the behavior.
 
 ## What the skill does
 
-1. It shows sophisticated uses from the guides: two buyers who race for one
-   ticket hold, a hold whose expiry must commit with the state, and a worker
-   that resumes after a pause and loses its lease.
+1. It shows examples from the guides: two buyers who race for one ticket
+   hold, a hold whose expiry must commit with the state, and a paused worker
+   that resumes after a second worker finished the same message.
 2. It identifies the runtime: Rails 7.1 or newer with Ruby 3.3 or newer,
    Node.js 24.4 or newer, or a browser module worker on SQLite WASM.
 3. It reads the maintained guides at <https://solidobjects.dev/llms.txt>. It
@@ -35,13 +35,17 @@ The skill names these features and points to the guides for the details.
 - **Node.js:** `npx solid-objects quickstart --yes` is an optional proof of
   concurrent calls on a temporary SQLite database, not an install step. The
   install starts from an empty directory and the expiring ticket hold in the
-  [Node.js agent guide](https://solidobjects.dev/docs/typescript/agents.md).
+  [solid-objects-js README at v1.2.3](https://github.com/cardmagic/solid-objects-js/blob/v1.2.3/README.md).
+  The agent guide on solidobjects.dev is still the v1.2.2 snapshot, and its
+  install block still lists `npx solid-objects quickstart --yes`.
 - **Rails:** `bin/rails generate solid_objects:install` writes the initializer
   and copies the migrations. The migrations add the Solid Objects tables to
   the application's existing database.
-  `bin/rails generate solid_objects:ticket_demo` adds the README `TicketSale`
-  actor and demo-only grants without a file edit, and
-  `bin/rails solid_objects:ticket_demo` runs the checked ticket hold.
+  The `solid_objects:ticket_demo` generator, which adds the README
+  `TicketSale` actor and demo-only grants, needs solid_objects 1.2.2 or
+  later. The published gem is 1.2.1. If
+  `bin/rails generate solid_objects:ticket_demo` prints `Could not find
+  generator`, add that actor by hand.
   `bin/rails solid_objects:doctor` checks the installation. See the
   [Rails agent guide](https://solidobjects.dev/docs/ruby/agents.md).
 - **SQLite single-owner mode (Node.js):** `singleOwner: true` on the runtime,
