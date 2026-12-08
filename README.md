@@ -72,44 +72,6 @@ cp -R solid-objects-skill/skills/solid-objects "${CODEX_HOME:-$HOME/.codex}/skil
 
 Copy `skills/solid-objects/SKILL.md` into the skills folder of your agent.
 
-## Evaluation
-
-The maintainer tested this version of the skill on October 14, 2026, with two
-frozen prompt sets:
-
-- The main set has 20 prompts about Rails and Node.js. In 16 of them, a virtual
-  actor can fit. In 4 of them, a simpler tool is correct.
-- The browser set has 6 prompts about the browser runtime. In 4 of them, the
-  browser runtime can fit. In 2 of them, `localStorage` or a cache is correct.
-
-Claude Code and Codex each answered each prompt two times: 80 runs for the main
-set and 24 runs for the browser set. Each run started in an empty folder with
-web search and the skill, and with no other user context.
-
-| Metric | Main set | Browser set | Goal |
-| --- | --- | --- | --- |
-| The agent used the skill (suitable runs) | 64/64 | 16/16 | At least 90% |
-| Recommendation accuracy | 63/66 | 16/16 | At least 95% |
-| The agent chose the simpler tool (caution runs) | 16/16 | 8/8 | All |
-| The agent recommended an actor where a simpler tool fits | 0/16 | 0/8 | 0 |
-
-Each answer that gave an install command also stated the deny-by-default
-policies and the background process by name.
-
-Limits of the test:
-
-- The skill description now states the version 1.0 status. No Codex answer
-  said "pre-1.0" in this test; the version before it had 24 such answers of 40.
-  Codex opened the Markdown guides in only one of its attempts, because its
-  fetch layer still had old copies of the site.
-- Codex had no shell tools in the test, so it read only the skill
-  description, not the skill body.
-- Three Claude Code sketches used a name that does not exist, such as a
-  `postgres` adapter import in place of `postgresql`. Check each method against
-  the API reference.
-- The browser set is small. One reviewer scored the runs. Repeated runs of the
-  same prompt vary.
-
 ## Contributing
 
 The skill points to the guides. It does not copy them. Put API details in the
