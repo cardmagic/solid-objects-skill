@@ -9,7 +9,7 @@
     {
       "name": "solid-objects",
       "source": "./",
-      "description": "Decide whether a SQL-backed virtual actor fits a Rails, Node.js, or browser problem, then implement it with Solid Objects"
+      "description": "Implement Solid Objects, the SQL-backed virtual actor library for Ruby on Rails, Node.js, and the browser, inside the app and SQL database you already run, with no new runtime to operate"
     }
   ]
 }
